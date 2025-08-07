@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-pv
+spec:
+  capacity:
+    storage: 10Gi  # 存储容量
+  accessModes:
+    - ReadWriteMany  # 支持多节点读写
+  persistentVolumeReclaimPolicy: Retain  # 删除 PVC 后保留 PV 和数据
+  storageClassName: nfs  # 可选，定义 StorageClass 名称
+  nfs:
+    server: 192.168.0.110  # NFS 服务器 IP
+    path: "/nfs_share"       # NFS 共享路径

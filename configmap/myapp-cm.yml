@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: myapp-cm
+data:
+  myapp.custom.message: "Hello from Myapp"
+  mysql.properties: |
+    mysql.host="mysql-service"
+    mysql.port="3306"
+    mysql.user="root"
+    mysql.password="root@123."

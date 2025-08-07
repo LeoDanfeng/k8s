@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubesphere-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ks-installer
+  namespace: kubesphere-system
+  labels:
+    app: ks-installer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ks-installer
+  template:
+    metadata:
+      labels:
+        app: ks-installer
+    spec:
+      containers:
+      - name: ks-installer
+        image: kubesphere/ks-installer:v3.4.1
+        imagePullPolicy: IfNotPresent
+        args:
+        - --logtostderr=true
+        - --v=4
+        volumeMounts:
+        - name: installer-config
+          mountPath: /etc/kubesphere/installer
+          readOnly: true
+      volumes:
+      - name: installer-config
+        configMap:
+          name: ks-installer-config
+      restartPolicy: Always
+

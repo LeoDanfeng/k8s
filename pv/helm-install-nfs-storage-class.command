@@ -1,0 +1,1 @@
+helm install nfs-provisioner nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=192.168.0.119 --set nfs.path=/nfs_share --set storageClass.name=nfs --set storageClass.defaultClass=true --set image.repository=swr.cn-north-4.myhuaweicloud.com/ddn-k8s/k8s.gcr.io/sig-storage/nfs-subdir-external-provisioner --set image.tag=v4.0.2 --namespace kube-system

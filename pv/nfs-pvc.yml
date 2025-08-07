@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi  # 必须小于或等于 PV 容量
+  storageClassName: nfs  # 与 PV 的 storageClassName 一致（若已定义）

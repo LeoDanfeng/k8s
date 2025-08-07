@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ks-installer-config
+  namespace: kubesphere-system
+data:
+  cluster-configuration.yaml: |
+    apiVersion: installer.kubesphere.io/v1alpha1
+    kind: ClusterConfiguration
+    metadata:
+      name: ks-installer
+      namespace: kubesphere-system
+    spec:
+      persistence:
+        storageClass: ""
+      authentication:
+        jwtSecret: ""
+      devops:
+        enabled: true
+
